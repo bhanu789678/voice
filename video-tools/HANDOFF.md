@@ -86,3 +86,16 @@ Keep the voice lines, captions (`web/plan_p*.json`), cut timing (shot lengths in
 - With a key: `https://gen.pollinations.ai/image/<prompt>?model=zimage&width=1080&height=1920` (or `/v1/images/generations`).
   Without a key, only `image.pollinations.ai` works: 576x1024 with a "pollinations.ai" logo in the corner.
 - fal.ai balance is empty.
+
+## Session 3: AI-image remake of both Hinterkaifeck parts (done)
+
+- The Pollinations key is in Kiro Secrets under the variable name `pollinations.ai` (read it as `process.env["pollinations.ai"]`). It cannot read the account balance.
+- Stills: prompts in `hk/img_prompts.json` (shared style + farm description), `node hk/img.cjs [names|all] [seed]` → `hk/web/img/<name>.jpg`
+  (model zimage, 1080x1920, about 6 s each, max 5 requests at once). `node hk/imgsheet.cjs p1` makes a contact sheet in `hk/preview/`.
+- Animation: `web/shaders/hk_img.glsl` + `web/img_shots.js`: zoom/pan/roll, 2.5D depth movement (depth guess: ground, tunnel or centre),
+  falling snow, dust, fog, flickering warm lights, lights switching off (candle, windows one by one), moving lantern light, smoke warp.
+- `timeline_p1.js` / `timeline_p2.js` now use one still per shot. Shot lengths, transitions, titles, captions, camera hits and audio are unchanged.
+  The old procedural timelines are in git history (commit ae302c6).
+- Render speed: about 1.2 s per frame, so about 30 min per part. Two foreground chunks per part (0-17/22 s, then to the end) fit the 30 min tool limit.
+- Output: `hk/final/hinterkaifeck_part1.mp4` (49.97 s) and `hinterkaifeck_part2.mp4` (49.27 s), about 111 MB each, not committed.
+  Mix: -14.83 LUFS, true peak -1.72 / -1.94 dBTP.
