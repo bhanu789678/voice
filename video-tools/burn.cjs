@@ -9,8 +9,8 @@ const { execSync } = require('child_process');
 
 const ROOT = __dirname;
 const WEB = path.join(ROOT, 'web');
-const OUT = path.join(ROOT, 'out');
-const SRC = path.join(ROOT, 'backup', 'segments_v2');
+const OUT = process.env.OUT ? path.resolve(process.env.OUT) : path.join(ROOT, 'out');   // OUT, SRC, NOMARK=1 (re-encode only)
+const SRC = process.env.SRC ? path.resolve(process.env.SRC) : path.join(ROOT, 'backup', 'segments_v2');
 const FONTS = '/inner_container/usr/share/fonts/google-noto';
 const CHROME = '/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome';
 const G = execSync('npm root -g').toString().trim();
@@ -61,7 +61,7 @@ const srv = http.createServer((req, res) => {
   const page = await browser.newPage();
   page.on('console', (m) => console.log('[page]', m.text()));
   page.on('pageerror', (e) => console.log('[page error]', e.message));
-  await page.goto(`http://127.0.0.1:${srv.address().port}/burn.html`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/burn.html${process.env.NOMARK ? '?nomark=1' : ''}`);
   await page.waitForFunction(() => window.BURN_READY === true || window.BURN_ERROR, null, { timeout: 60000 });
   const e = await page.evaluate(() => window.BURN_ERROR);
   if (e) throw new Error(e);

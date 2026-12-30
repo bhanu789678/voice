@@ -10,6 +10,7 @@ async function post(path, body) {
   if (!r.ok) throw new Error('post failed ' + path);
 }
 
+const NOMARK = new URLSearchParams(location.search).has('nomark');
 const overlay = new Overlay(W, H);
 const cvs = document.createElement('canvas');
 cvs.width = W; cvs.height = H;
@@ -70,7 +71,7 @@ window.burnSegment = async (tag, bitrate) => {
     ctx.drawImage(f, 0, 0, W, H);
     const ts = f.timestamp;
     f.close();
-    ctx.drawImage(overlay.canvas, 0, 0);
+    if (!NOMARK) ctx.drawImage(overlay.canvas, 0, 0);
     const vf = new VideoFrame(cvs, { timestamp: ts, duration: dur });
     enc.encode(vf, { keyFrame: done % 60 === 0 });
     vf.close();
