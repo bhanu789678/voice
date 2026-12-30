@@ -1,61 +1,57 @@
-// Part 1: "None Went Back". Shot list cut to the voice-over (plan_p1.json), titles, camera effects.
-import { GRADE_NIGHT, GRADE_INT, trailPoint, above, smooth, lerp, lerp3, shakeAt, mixG } from './scene.js';
-import { ext, walker } from './ext_shots.js';
-import { int, intProg } from './int_shots.js';
+// Part 1: "None Went Back". Animated AI stills (img/p1_*.jpg, hk_img.glsl) cut to the voice-over (plan_p1.json).
+// Shot lengths, transitions, titles and camera hits are the same as the procedural version (git history).
+import { GRADE_NIGHT, GRADE_INT, smooth, shakeAt } from './scene.js';
+import { img } from './img_shots.js';
 
-const tp = (s, h = 0, lat = 0) => { const [x, z] = trailPoint(s, lat); return above(x, z, h); };
-const NIGHT = GRADE_NIGHT, INT = GRADE_INT;
-const DREAD = { ...GRADE_INT, tint: 0.22, exposure: 1.1 };
-const DREAD_EXT = { ...GRADE_NIGHT, tint: 0.16 };
-const step = (t, t0) => (t >= t0 ? 1 : 0);
+const IMG = { bloom: 0.1, knee: 0.8, sharpen: 0.3, grain: 0.03, ca: 0.0008 };
+const NIGHT = { ...GRADE_NIGHT, ...IMG, exposure: 1.15, sat: 0.8, cool: 0.45 };
+const INT = { ...GRADE_INT, ...IMG, exposure: 1.3, sat: 0.85, cool: 0.3, warmth: 0.25 };
+const DREAD = { ...INT, tint: 0.2, exposure: 1.15 };
+const DREAD_EXT = { ...NIGHT, tint: 0.14, exposure: 1.05 };
 const off = (lt, at) => 1 - smooth((lt - at) / 0.08);   // a light switching off at shot time `at`
 
-const maid = walker([-17, 18], [-4, 7], 1.0, 0);
-const LAMP = [-0.5, 1.005, -0.18];
-
+const S = (d, name, grade, o, inn) => ({ d, img: name, grade, in: inn, u: img({ dur: d + 0.2, img: name, ...o }) });
 const list = [
-  // 01 "Imagine finding footprints in the snow..."
-  { d: 3.3, prog: 'hk_ext', grade: NIGHT, u: ext({ dur: 3.5, cam: [tp(23.6, 0.55, 0.5), tp(25.4, 0.5, 0.42)], ta: [tp(31, 0), tp(32.6, 0)], fov: 0.75, winL: [1, 0, 1, 0], smoke: 0.6, snow: 0.5 }) },
-  // 02 "leading from the forest... to your house."
-  { d: 2.85, prog: 'hk_ext', grade: NIGHT, u: ext({ dur: 3.0, cam: [above(30, 50, 4.5), above(27.5, 46.5, 8.5)], ta: [[0, 1, 4], [-3, 2.5, 4]], fov: 0.7, winL: [1, 0, 1, 0], smoke: 0.6, snow: 0.5 }) },
-  // 03 "And none leading back."  (flash cut, reverse angle from the door)
-  { d: 2.6, prog: 'hk_ext', grade: NIGHT, in: { type: 'flash', amt: 1.6 }, u: ext({ dur: 2.8, cam: [[-1.4, 1.45, 9.0], [-0.4, 1.4, 11.2]], ta: [[34, 4.5, 64], [34, 4.5, 64]], fov: 0.66, snow: 0.6, wind: 0.6 }) },
+  // 01 "Imagine finding footprints in the snow..."  (low over the snow, pushing along the trail)
+  S(3.3, 'p1_01', NIGHT, { z: [1.06, 1.16], p: [[0, -0.02], [0, 0.0]], dolly: 0.1, truck: [0, 0.015], snow: 0.8, gain: 0.85, flick: 0.15, rate: 0.5 }),
+  // 02 "leading from the forest... to your house."  (high view, tilting down the trail)
+  S(2.85, 'p1_02', NIGHT, { z: [1.14, 1.08], p: [[0, 0.04], [0, -0.01]], dolly: 0.05, snow: 0.7, fog: 0.2, gain: 0.8 }),
+  // 03 "And none leading back."  (from the door, out into the empty night)
+  S(2.6, 'p1_03', NIGHT, { z: [1.04, 1.13], depth: 2, dolly: 0.08, snow: 1.0, wind: 0.9, gain: 0.95 }, { type: 'flash', amt: 1.6 }),
   // 04 "Germany. 1922. A lonely farm called Hinterkaifeck."
-  { d: 3.0, prog: 'hk_ext', grade: NIGHT, in: { type: 'dip', dur: 0.4 }, u: ext({ dur: 3.4, cam: [[-62, 46, 82], [-50, 33, 64]], ta: [[0, 3, 0], [0, 3, 0]], fov: 0.72, winL: [1, 0, 1, 0], winU: [0, 0, 1, 0], smoke: 0.9, fog: 0.009, snow: 0.35 }) },
-  { d: 3.25, prog: 'hk_ext', grade: NIGHT, u: ext({ dur: 3.4, cam: [[-5, 3.0, 36], [-5.5, 3.3, 28.5]], ta: [[-6, 6, 0], [-6.3, 6.4, 0]], fov: 0.8, winL: [1, 0, 1, 0], winU: [0, 0, 1, 0], smoke: 1.0, snow: 0.5 }) },
-  // 05 "That night, the farmer heard footsteps."  (bedroom ceiling, dust shaken loose)
-  { d: 2.75, prog: intProg(0), grade: INT, in: { type: 'dip', dur: 0.35 }, u: int({ mode: 0, dur: 3.0, cam: [[-1.4, 0.8, 1.45], [-1.4, 0.82, 1.3]], ta: [[0.2, 2.5, -0.5], [0.25, 2.5, -0.75]], fov: 0.9,
-    L1: [-0.6, 0.77, 0.6, 3.0], anim: (lt) => [[1.2, 1.75, 2.3].reduce((a, t) => a + Math.max(0, Math.exp(-(lt - t) * 1.6)) * step(lt, t), 0.0), 0, 0, 0] }) },
-  // 06 "Above him. In the attic."  (dark attic, moonlight through the tiles)
-  { d: 2.1, prog: intProg(1), grade: INT, u: int({ mode: 1, dur: 2.4, cam: [[0.6, 1.45, 2.6], [0.4, 1.45, 1.9]], ta: [[-0.4, 1.1, -5], [-0.6, 1.1, -5]], fov: 0.85, win: [0, 0, 0, 1.6], anim2: [1.4, 0, 0, 0] }) },
+  S(3.0, 'p1_04', NIGHT, { z: [1.04, 1.12], p: [[0, 0.02], [0, 0.0]], depth: 1, dolly: 0.04, snow: 0.5, fog: 0.45, gain: 0.7, flick: 0.2, rate: 0.6 }, { type: 'dip', dur: 0.4 }),
+  S(3.25, 'p1_05', NIGHT, { z: [1.12, 1.18], p: [[0, -0.03], [0, 0.03]], dolly: 0.04, snow: 0.8, gain: 0.72, flick: 0.25, rate: 0.6, smoke: [0.67, 0.68, 0.08, 0.015] }),
+  // 05 "That night, the farmer heard footsteps."  (camFx shakes on each step)
+  S(2.75, 'p1_06', INT, { z: [1.05, 1.12], p: [[0.02, 0], [-0.01, 0.01]], depth: 3, dolly: 0.04, dust: 0.9, flick: 0.25, rate: 0.9 }, { type: 'dip', dur: 0.35 }),
+  // 06 "Above him. In the attic."
+  S(2.1, 'p1_07', INT, { z: [1.05, 1.11], depth: 2, dolly: 0.06, dust: 1.0, gain: 0.9 }),
   // 07 "He climbed up with a lantern."  (rising through the hatch)
-  { d: 2.1, prog: intProg(1), grade: INT, u: int({ mode: 1, dur: 2.2, cam: (lt, k) => [0.85, lerp(0.15, 1.45, smooth(lt / 1.9)), 4.15], ta: (lt, k) => [0.9, lerp(0.6, 1.2, smooth(lt / 1.9)), -3], fov: 0.9,
-    L1: (lt) => [1.1, lerp(0.0, 1.25, smooth(lt / 1.9)), 3.75, 2.6], win: [0, 0, 0, 0.7], anim2: [1, 0, 0, 0] }) },
-  // "No one was there."  (lantern light swings across an empty attic, the draped sheet)
-  { d: 2.1, prog: intProg(1), grade: INT, u: int({ mode: 1, dur: 2.4, cam: (lt, k) => [0.7, 1.5, 3.6 - 0.25 * k], ta: (lt, k) => [lerp(1.4, -1.0, k), 1.1, -3.5], fov: 0.85,
-    L1: (lt) => [0.45 + 0.05 * Math.sin(lt * 3), 1.22, 3.3 - 0.1 * lt, 2.6], win: [0, 0, 0, 0.6], anim2: [1, 0, 0, 0] }) },
+  S(2.1, 'p1_08', INT, { z: [1.14, 1.08], p: [[0, -0.05], [0, 0.03]], depth: 1, truck: [0, -0.03], dust: 0.6, pool: [0.56, 0.62, 0.22], flick: 0.35, rate: 1.2 }),
+  // "No one was there."  (lantern light swinging over the empty attic)
+  S(2.1, 'p1_09', INT, { z: [1.1, 1.14], p: [[0.03, 0], [-0.03, 0]], depth: 1, truck: [-0.02, 0], dust: 1.0, pool: [0.37, 0.2, 0.25], flick: 0.3, rate: 1.4,
+    move: (lt) => [0.5 + 0.28 * Math.sin(lt * 2.2), 0.55, 0.35, 0.35] }),
   // 08 "Days later, a newspaper appeared on the table..."
-  { d: 2.85, prog: intProg(2), grade: INT, in: { type: 'dip', dur: 0.3 }, u: int({ mode: 2, dur: 3.0, cam: [[1.45, 1.5, 1.35], [1.2, 1.38, 1.1]], ta: [[0.1, 0.8, 0.0], [0.1, 0.8, 0.0]], fov: 0.7, L1: [...LAMP, 1.6], win: [0.8, 1.5, -3.0, 1], anim2: [1, 0, 1, 0] }) },
-  { d: 2.75, prog: intProg(2), grade: INT, in: { type: 'cross', dur: 0.4 }, u: int({ mode: 2, dur: 3.0, cam: [[0.24, 1.05, 0.28], [0.2, 0.98, 0.2]], ta: [[0.08, 0.787, -0.12], [0.07, 0.787, -0.13]], fov: 0.6, L1: [...LAMP, 1.6], win: [0.8, 1.5, -3.0, 1], anim2: [1, 0, 1, 0] }) },
+  S(2.85, 'p1_10', INT, { z: [1.04, 1.14], p: [[0, 0.0], [0.02, -0.04]], depth: 1, dolly: 0.06, dust: 0.6, pool: [0.19, 0.46, 0.25], flick: 0.2, rate: 0.8 }, { type: 'dip', dur: 0.3 }),
+  S(2.75, 'p1_11', INT, { z: [1.06, 1.14], p: [[-0.02, 0.02], [0.02, -0.01]], depth: 1, dolly: 0.04, dust: 0.5, pool: [0.15, 0.9, 0.3], flick: 0.2, rate: 0.8 }, { type: 'cross', dur: 0.4 }),
   // 09 "Then the house keys vanished."
-  { d: 2.3, prog: intProg(3), grade: INT, u: int({ mode: 3, dur: 2.5, cam: [[-2.33, 1.62, 1.38], [-2.42, 1.58, 1.28]], ta: [[-2.95, 1.47, 1.02], [-2.95, 1.47, 1.0]], fov: 0.6, L1: [-2.3, 1.35, 1.7, 1.2], win: [0.8, 1.5, -3.0, 0.6], anim2: [1, 1, 0, 0] }) },
+  S(2.3, 'p1_12', INT, { z: [1.12, 1.06], p: [[0.0, 0.0], [0.03, 0.0]], depth: 0, dust: 0.4, pool: [0.07, 0.16, 0.3], flick: 0.3, rate: 1.1 }),
   // 10 "Their last maid had already quit. She said the house was haunted."
-  { d: 2.25, prog: intProg(6), grade: INT, in: { type: 'dip', dur: 0.3 }, u: int({ mode: 6, dur: 2.5, cam: [[0.0, 1.5, 0.6], [0.0, 1.48, -0.3]], ta: [[0.0, 1.1, -7], [0.0, 1.1, -7]], fov: 0.8,
-    L1: [0.55, 1.0, -3.4, 2.2], anim: (lt) => [0.15 + 0.9 * smooth((lt - 0.4) / 1.8), 0, 0, 0], anim2: [1, 0, 0, 0] }) },
-  { d: 2.35, prog: 'hk_ext', grade: DREAD_EXT, u: ext({ dur: 2.6, cam: [above(9, 49.5, 2.0), above(8.6, 48.3, 2.0)], ta: [[-6, 3, 4], [-6, 3, 4]], fov: 0.6, winU: [0, 1, 0, 0], smoke: 0.5, snow: 0.6, hand: 2.2 }) },
-  // 11 "On March 31st, a new maid arrived."  (a lantern crossing the snow)
-  { d: 3.45, prog: 'hk_ext', grade: NIGHT, in: { type: 'dip', dur: 0.3 }, u: ext({ dur: 3.6, cam: [[-15.5, 1.7, 27.5], [-14.6, 1.65, 26.2]], ta: (lt) => { const f = maid(lt); return [f[0] + 0.8, 1.1, f[1]]; }, fov: 0.6, winL: [0, 1, 0, 0], snow: 0.7, figure: maid }) },
+  S(2.25, 'p1_13', INT, { z: [1.03, 1.1], depth: 2, dolly: 0.06, dust: 0.5, gain: 1.1 }, { type: 'dip', dur: 0.3 }),
+  S(2.35, 'p1_14', DREAD_EXT, { z: [1.1, 1.14], p: [[0.02, 0], [0.0, 0]], depth: 2, truck: [0.02, 0], snow: 0.8, hand: 2.4, gain: 0.7 }),
+  // 11 "On March 31st, a new maid arrived."
+  S(3.45, 'p1_15', NIGHT, { z: [1.04, 1.12], p: [[0, -0.02], [0, 0.01]], depth: 1, dolly: 0.05, snow: 0.8, gain: 0.72, pool: [0.44, 0.2, 0.12], flick: 0.35, rate: 1.0 }, { type: 'dip', dur: 0.3 }),
   // 12 "She unpacked. She went to bed."
-  { d: 3.1, prog: intProg(4), grade: INT, u: int({ mode: 4, dur: 3.3, cam: [[1.45, 1.36, 2.0], [1.25, 1.3, 1.8]], ta: [[-1.1, 0.5, -0.5], [-1.15, 0.5, -0.6]], fov: 0.85, L1: [-1.45, 0.775, -1.6, 1.3], win: [0.5, 1.45, -2.5, 1], anim2: [1, 0, 1, 0] }) },
+  S(3.1, 'p1_16', INT, { z: [1.05, 1.13], p: [[0.0, 0.0], [0.03, 0.01]], depth: 1, dolly: 0.04, dust: 0.6, pool: [0.71, 0.53, 0.22], flick: 0.25, rate: 0.9 }),
   // 13 "She never saw the morning."  (the candle goes out)
-  { d: 2.3, prog: intProg(4), grade: DREAD, u: int({ mode: 4, dur: 2.4, cam: [[-1.0, 0.9, -1.05], [-1.06, 0.87, -1.12]], ta: [[-1.45, 0.75, -1.6], [-1.45, 0.76, -1.6]], fov: 0.55,
-    L1: (lt) => [-1.45, 0.775, -1.6, 1.3 * off(lt, 1.75)], win: [0.5, 1.45, -2.5, 0.7], anim2: (lt) => [1, 0, off(lt, 1.75), 0] }) },
+  S(2.3, 'p1_17', DREAD, { z: [1.06, 1.12], p: [[0.02, 0], [0.0, 0]], depth: 3, dolly: 0.04, dust: 0.5, pool: [0.2, 0.56, 0.3], flick: 0.25, rate: 1.0,
+    on: (lt) => off(lt, 1.75) }),
   // 14 "And neither did anyone else."  (the windows go dark one by one) + end card
-  { d: 4.57, prog: 'hk_ext', grade: DREAD_EXT, in: { type: 'cut' }, u: ext({ dur: 4.6, cam: [[10, 7.5, 47], [8, 6.5, 40]], ta: [[-4, 3.5, 0], [-4, 3.5, 0]], fov: 0.72, smoke: 0.6, snow: 0.5, fog: 0.008,
-    winL: (lt) => [off(lt, 0.45), off(lt, 1.9), 0, off(lt, 1.4)], winU: (lt) => [0, off(lt, 0.9), 0, 0] }) },
+  S(4.57, 'p1_18', DREAD_EXT, { z: [1.12, 1.05], depth: 1, dolly: -0.03, snow: 0.7, fog: 0.35, gain: 0.75, bands: [0.36, 0.74],
+    win: (lt) => [off(lt, 0.45), off(lt, 1.9), off(lt, 1.4), off(lt, 0.9)] }, { type: 'cut' }),
 ];
 let t = 0;
-export const SHOTS = list.map((s) => { const o = { prog: s.prog, grade: s.grade, uniforms: s.u, in: s.in, t0: t, t1: t + s.d }; t += s.d; return o; });
+export const SHOTS = list.map((s) => { const o = { prog: 'hk_img', grade: s.grade, uniforms: s.u, in: s.in, t0: t, t1: t + s.d }; t += s.d; return o; });
+export const IMAGES = list.map((s) => s.img);
 export const DURATION = 49.9667;
 export const FRAMES = 1499;
 SHOTS[SHOTS.length - 1].t1 = DURATION + 1;

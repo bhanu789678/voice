@@ -316,6 +316,19 @@ window.renderVideo = async (from, to, bitrate) => {
     overlay = new Overlay(W, H, { titles: TL.TITLES, label: TL.LABEL, endCard: TL.END });
     await overlay.loadFonts(`plan_${PART}.json`);
     Object.assign(R.tex, await buildTextures(gl, makeTexture));
+    // AI stills (web/img/<name>.jpg) as sRGB textures with mipmaps, so shaders read linear light
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    for (const n of new Set(TL.IMAGES || [])) {
+      const r = await fetch(`img/${n}.jpg`);
+      if (!r.ok) throw new Error('missing image ' + n);
+      const bmp = await createImageBitmap(await r.blob(), { imageOrientation: 'flipY', colorSpaceConversion: 'none' });
+      const t = makeTexture(bmp.width, bmp.height, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, bmp);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      bmp.close();
+      R.tex['img:' + n] = { texture: t };
+    }
     gl.finish();
     window.ENGINE_READY = true;
     log(`engine ready: ${PART}, ${TL.SHOTS.length} shots, ${TL.FRAMES} frames`);

@@ -20,7 +20,7 @@ const [part, cmd, a1, a2, a3, a4] = process.argv.slice(2);
 const OUT = path.join(ROOT, `out_${part}`);
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(PREVIEW, { recursive: true });
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.glsl': 'text/plain', '.ttf': 'font/ttf', '.json': 'application/json' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.glsl': 'text/plain', '.ttf': 'font/ttf', '.json': 'application/json', '.jpg': 'image/jpeg' };
 const openFiles = {};
 const srv = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
