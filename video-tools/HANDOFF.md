@@ -3,6 +3,9 @@
 These tools made "The Isdal Woman" Short for the YouTube Shorts / Instagram Reels channel **Alathic**.
 They were built in a Kiro Web sandbox. Scenes are procedural WebGL2, rendered in headless Chrome and encoded with WebCodecs, so ffmpeg isn't needed.
 
+**Read `CHAT_NOTES.md` too.** It has the notes from the first chat: the user's preferences, the Isdal project, setup status and the next project.
+The Isdal script, caption timings and thumbnail are in `isdal/`.
+
 ## Setup (run in every shell)
 
 ```bash
