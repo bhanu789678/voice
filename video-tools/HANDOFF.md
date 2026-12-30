@@ -65,3 +65,13 @@ The scripts expect these paths from the sandbox image:
 
 1. Test the ElevenLabs key: `GET https://api.elevenlabs.io/v1/voices` with the `xi-api-key` header, then a short text-to-speech request.
 2. Ask the user which voice they used for the Isdal narration.
+
+## Project 2: Hinterkaifeck, two parts (session 2)
+
+Everything is in `video-tools/hk/`. Voice: ElevenLabs George (`JBFqnCBsd6RMkjVDRZzb`), Multilingual v2, free plan.
+- `script_p1.json` / `script_p2.json` → `node hk/tts.cjs p1` → `hk/vo/`. `node hk/plan.cjs p1` → `web/plan_p1.json` (line timing + captions).
+- `node hk/sfx.cjs` → `hk/sfx/` (ElevenLabs sound effects; the music API needs a paid plan).
+- Scenes: `web/shaders/hk_ext.glsl` (farm in snow) and `hk_int.glsl` (rooms, compiled per room as `hk_int#N`). Shots: `web/timeline_p1.js`, `timeline_p2.js`.
+- Render in the foreground in chunks of 10-15 s (about 2-4 s per frame): `WEBDIR=web node hk/render.cjs p1 video 0 15`. Background and detached jobs are killed when a command returns.
+- `node hk/audio.cjs p1` (score + sfx + voice mix) then `OUTDIR=out_p1 node hk/mux.cjs hk/final/x.mp4`.
+- The finished MP4s (about 110 MB each) are over GitHub's file limit and are not committed.
