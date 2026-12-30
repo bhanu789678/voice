@@ -75,3 +75,14 @@ Everything is in `video-tools/hk/`. Voice: ElevenLabs George (`JBFqnCBsd6RMkjVDR
 - Render in the foreground in chunks of 10-15 s (about 2-4 s per frame): `WEBDIR=web node hk/render.cjs p1 video 0 15`. Background and detached jobs are killed when a command returns.
 - `node hk/audio.cjs p1` (score + sfx + voice mix) then `OUTDIR=out_p1 node hk/mux.cjs hk/final/x.mp4`.
 - The finished MP4s (about 110 MB each) are over GitHub's file limit and are not committed.
+
+### Next step (end of session 2)
+
+The user found the code-built 3D look too crude (the walking woman especially) and chose **AI images, animated**
+(zooms, depth movement, falling snow, flicker) to replace the picture of both Hinterkaifeck parts.
+Keep the voice lines, captions (`web/plan_p*.json`), cut timing (shot lengths in `web/timeline_p*.js`), sound and mix as they are.
+- `.pollinations.ai` is now on the sandbox allow-list. The user added a Pollinations API key in Kiro Secrets,
+  but it did not reach session 2. Check the variable name in a new session.
+- With a key: `https://gen.pollinations.ai/image/<prompt>?model=zimage&width=1080&height=1920` (or `/v1/images/generations`).
+  Without a key, only `image.pollinations.ai` works: 576x1024 with a "pollinations.ai" logo in the corner.
+- fal.ai balance is empty.
