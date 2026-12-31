@@ -1,0 +1,16 @@
+{ "voice": "JBFqnCBsd6RMkjVDRZzb", "speed": 0.92, "lines": [
+ { "id": "01", "say": "Imagine finding footprints in the snow...", "show": "Imagine finding *footprints* in the snow…" },
+ { "id": "02", "say": "leading from the forest... to your house.", "show": "leading from the forest… to *your house.*" },
+ { "id": "03", "say": "And none leading back.", "show": "And none leading *back.*" },
+ { "id": "04", "say": "Germany. Nineteen twenty-two. A lonely farm called Hinterkaifeck.", "show": "Germany. 1922. A lonely farm called *Hinterkaifeck.*" },
+ { "id": "05", "say": "That night, the farmer heard footsteps.", "show": "That night, the farmer heard *footsteps.*" },
+ { "id": "06", "say": "Above him. In the attic.", "show": "Above him. In the *attic.*" },
+ { "id": "07", "say": "He climbed up with a lantern. No one was there.", "show": "He climbed up with a lantern. *No one* was there." },
+ { "id": "08", "say": "Days later, a newspaper appeared on the table. No one in the house had bought it.", "show": "Days later, a *newspaper* appeared on the table. No one in the house had bought it." },
+ { "id": "09", "say": "Then the house keys vanished.", "show": "Then the house *keys* vanished." },
+ { "id": "10", "say": "Their last maid had already quit. She said the house was haunted.", "show": "Their last maid had already quit. She said the house was *haunted.*" },
+ { "id": "11", "say": "On March thirty-first, a new maid arrived.", "show": "On March 31st, a *new maid* arrived." },
+ { "id": "12", "say": "She unpacked. She went to bed.", "show": "She unpacked. She went to bed." },
+ { "id": "13", "say": "She never saw the morning.", "show": "She *never* saw the morning." },
+ { "id": "14", "say": "And neither did anyone else.", "show": "And neither did *anyone else.*" }
+]}

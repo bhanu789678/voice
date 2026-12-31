@@ -1,0 +1,37 @@
+{
+  "note": "Narration chunks. 't' = start time (s). Words wrapped in *asterisks* are highlighted. 'end' closes a sentence group.",
+  "chunks": [
+    { "t": 0.65, "text": "In 1970, a woman was found *dead*" },
+    { "t": 2.75, "text": "in a remote Norwegian valley." },
+    { "t": 4.55, "text": "Clues to her identity appeared" },
+    { "t": 6.05, "text": "deliberately *erased.*", "end": 7.75 },
+
+    { "t": 8.45, "text": "Labels had been *cut*" },
+    { "t": 9.65, "text": "from her clothes." },
+    { "t": 10.85, "text": "She carried no *passport,*" },
+    { "t": 12.20, "text": "no identification," },
+    { "t": 13.45, "text": "and nothing bearing her *name.*", "end": 15.75 },
+
+    { "t": 16.40, "text": "Then police found *two suitcases*" },
+    { "t": 18.25, "text": "at Bergen station." },
+    { "t": 19.55, "text": "Inside were *wigs,* cosmetics," },
+    { "t": 21.20, "text": "foreign *currency,*" },
+    { "t": 22.35, "text": "and more clothing stripped of *labels.*", "end": 24.80 },
+
+    { "t": 25.40, "text": "Hotel records revealed" },
+    { "t": 26.70, "text": "multiple *false names.*" },
+    { "t": 28.35, "text": "A *coded* notebook" },
+    { "t": 29.65, "text": "traced her secretive travels" },
+    { "t": 31.45, "text": "through Norway and *Europe.*", "end": 33.80 },
+
+    { "t": 34.40, "text": "*Cold War* suspicions" },
+    { "t": 35.70, "text": "raised one possibility:" },
+    { "t": 37.00, "text": "*espionage.*" },
+    { "t": 38.35, "text": "But investigators found *no proof,*" },
+    { "t": 40.40, "text": "and police ruled her death a *suicide.*", "end": 42.80 },
+
+    { "t": 43.50, "text": "More than fifty years later," },
+    { "t": 45.00, "text": "her real name remains *unknown.*" },
+    { "t": 46.75, "text": "Who was the *Isdal Woman?*", "end": 48.25 }
+  ]
+}

@@ -1,0 +1,16 @@
+{ "voice": "JBFqnCBsd6RMkjVDRZzb", "speed": 0.92, "lines": [
+ { "id": "01", "say": "Footprints led to the farm. None led away.", "show": "Footprints led to the farm. *None led away.*" },
+ { "id": "02", "say": "On the night of March thirty-first, nineteen twenty-two, all six people at Hinterkaifeck were killed.", "show": "On the night of March 31st, 1922, all *six people* at Hinterkaifeck were *killed.*" },
+ { "id": "03", "say": "One by one.", "show": "One by one." },
+ { "id": "04", "say": "The youngest was two years old.", "show": "The youngest was *two years old.*" },
+ { "id": "05", "say": "But the murders weren't the most terrifying part.", "show": "But the murders weren't the most *terrifying* part." },
+ { "id": "06", "say": "For days afterward, smoke rose from the chimney.", "show": "For days afterward, *smoke* rose from the chimney." },
+ { "id": "07", "say": "The cattle were fed.", "show": "The cattle were *fed.*" },
+ { "id": "08", "say": "Someone ate the bread in the kitchen.", "show": "Someone *ate* the bread in the kitchen." },
+ { "id": "09", "say": "Whoever did it... didn't run.", "show": "Whoever did it… didn't *run.*" },
+ { "id": "10", "say": "They stayed. Inside the house. With the bodies.", "show": "They *stayed.* Inside the house. With the *bodies.*" },
+ { "id": "11", "say": "When neighbors finally went inside... the farm was silent.", "show": "When neighbors finally went inside… the farm was *silent.*" },
+ { "id": "12", "say": "More than a hundred suspects. No arrests. Ever.", "show": "More than *100 suspects.* No arrests. *Ever.*" },
+ { "id": "13", "say": "So who was living at Hinterkaifeck?", "show": "So who was *living* at Hinterkaifeck?" },
+ { "id": "14", "say": "And where did they go?", "show": "And where did they *go?*" }
+]}
